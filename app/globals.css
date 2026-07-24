@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palette — warm near-black + a single gold.
+     Stored as space-separated RGB channels so Tailwind's /opacity modifier
+     (e.g. bg-black/60) produces valid rgb(var(--x) / a) CSS. */
+  --black: 20 18 16; /* #141210 warm near-black canvas */
+  --black-2: 27 24 19; /* #1b1813 faintly raised bands / footer */
+  --gold: 198 161 91; /* #c6a15b the one accent — Worth champagne */
+  --gold-bright: 227 200 141; /* #e3c88d glow top-stop, headline highlight */
+  --gold-deep: 160 126 68; /* #a07e44 pressed */
+  --cream: 237 231 219; /* #ede7db primary warm off-white text */
+  --grey: 164 155 140; /* #a49b8c muted warm grey — captions (AA) */
+  --grey-dim: 131 123 110; /* #837b6e legal / footer fine print (AA) */
+  --line: rgba(198, 161, 91, 0.16); /* gold hairline */
+  --glow: radial-gradient(
+    60% 50% at 50% 30%,
+    rgba(198, 161, 91, 0.14),
+    rgba(20, 18, 16, 0) 70%
+  );
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Lenis handles smooth scroll; disable native when active to avoid double-easing */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: rgb(var(--black));
+  color: rgb(var(--cream));
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---- Focus rings — visible, gold, accessible ---- */
+:focus-visible {
+  outline: 2px solid rgb(var(--gold));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: rgb(var(--black-2));
+  color: rgb(var(--cream));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: top 200ms ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---- Flow diagram — traveling gold pulse along connectors (desktop) ---- */
+.flow-dot-x {
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 9999px;
+  background: rgb(var(--gold-bright));
+  box-shadow: 0 0 10px 2px rgba(198, 161, 91, 0.55);
+  animation: flowX 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes flowX {
+  0% {
+    left: -4px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* Soft pulse for the "in progress" reasoning dot and the ready download */
+.flow-pulse {
+  animation: flowPulse 1.6s ease-in-out infinite;
+}
+@keyframes flowPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---- Ambient texture overlays (fixed, non-interactive) ---- */
+
+/* Film grain — inline SVG feTurbulence, no network request */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vignette — faint radial edge darkening */
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 45%,
+    rgba(20, 18, 16, 0) 55%,
+    rgba(9, 8, 7, 0.55) 100%
+  );
+}
+
+/* Ambient hero glow — breathes very slightly */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--glow);
+}
+
+/* Cursor follower — a small gold circle that tracks the pointer */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 65;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: rgb(var(--gold));
+  box-shadow: 0 0 10px 2px rgba(198, 161, 91, 0.5);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.cursor-glow.is-visible {
+  opacity: 0.9;
+}
+
+/* Reduced motion: strip all ambient motion & smoothing */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-glow {
+    animation: none !important;
+  }
+  .cursor-glow {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
