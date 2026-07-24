@@ -51,12 +51,7 @@ export async function addSubscriber(
     console.log(`[early-access] captured ${input.email}${input.firm ? ` (${input.firm})` : ""}`);
     return { ok: true, via: "file" };
   } catch (err) {
-    // Serverless filesystems (e.g. Netlify) are read-only outside /tmp, so the
-    // jsonl fallback can't persist. Log and treat as captured so the UX still
-    // works — configure RESEND_API_KEY for durable capture in production.
     const message = err instanceof Error ? err.message : "Failed to store signup";
-    // eslint-disable-next-line no-console
-    console.warn(`[early-access] file store unavailable (${message}); captured ${input.email} in logs only`);
-    return { ok: true, via: "file" };
+    return { ok: false, error: message };
   }
 }

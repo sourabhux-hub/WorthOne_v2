@@ -1,8 +1,0 @@
-[build]
-  command = "pnpm run build"
-
-[build.environment]
-  NODE_VERSION = "20"
-
-# Netlify auto-installs the Next.js runtime (@netlify/plugin-nextjs) for App
-# Router apps, providing SSR/API routes, next/image, and edge functions.
