@@ -73,7 +73,7 @@ export function Hero() {
       {/* Warm near-black overlay at 94% opacity — video reads as faint texture */}
       <div
         className="absolute inset-0"
-        style={{ backgroundColor: "rgba(18, 16, 14, 0.975)" }}
+        style={{ backgroundColor: "rgba(18, 16, 14, 0.9)" }}
         aria-hidden="true"
       />
 
