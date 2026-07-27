@@ -38,7 +38,7 @@ export function Audiences() {
   return (
     <section
       id="who-its-for"
-      className="relative overflow-hidden bg-black px-6 pb-28 pt-28 sm:pb-40 sm:pt-36"
+      className="relative overflow-hidden bg-black px-6 pb-28 pt-16 sm:pb-40 sm:pt-20"
     >
       <div className="relative mx-auto max-w-6xl">
         <Reveal>

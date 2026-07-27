@@ -75,7 +75,7 @@ export function Flow() {
   const reportReady = step >= 5;
 
   return (
-    <section id="how-it-works" className="relative px-6 pt-32 pb-20 sm:pt-44 sm:pb-24">
+    <section id="how-it-works" className="relative px-6 pt-32 pb-16 sm:pt-44 sm:pb-20">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="font-sans text-[0.8rem] uppercase tracking-eyebrow text-gold">
