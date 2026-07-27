@@ -74,7 +74,7 @@ export function EarlyAccess() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduce ? 0 : -8 }}
             transition={transition}
-            className="w-full max-w-xl"
+            className="mx-auto w-full max-w-xl"
           >
             <div className="flex flex-col gap-3 sm:flex-row">
               <div className="flex-1">

@@ -78,10 +78,10 @@ export function Flow() {
     <section id="how-it-works" className="relative px-6 pt-32 pb-16 sm:pt-44 sm:pb-20">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="font-sans text-[0.8rem] uppercase tracking-eyebrow text-gold">
+          <p className="text-center font-sans text-[0.8rem] uppercase tracking-eyebrow text-gold">
             How it works · Worth AI
           </p>
-          <h2 className="mt-5 max-w-2xl font-display text-[clamp(1.85rem,4vw,3rem)] leading-[1.1] text-cream">
+          <h2 className="mx-auto mt-5 max-w-2xl text-center font-display text-[clamp(1.85rem,4vw,3rem)] font-semibold leading-[1.1] text-cream">
             From one conversation to a finished report.
           </h2>
         </Reveal>

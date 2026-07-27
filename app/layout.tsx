@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, DM_Serif_Display } from "next/font/google";
+import { Inter, DM_Serif_Display, Oswald, Barlow } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Grain } from "@/components/ui/grain";
@@ -15,6 +15,22 @@ const dmSerifDisplay = DM_Serif_Display({
   weight: "400",
   display: "swap",
   variable: "--font-dm-serif",
+});
+
+// Parent-brand pairing (worthadvisors.com). Variables are declared globally but
+// only applied under the homepage `.home` scope — see globals.css.
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-oswald",
+});
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-barlow",
 });
 
 const DESCRIPTION =
@@ -68,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${dmSerifDisplay.variable}`}
+      className={`${inter.variable} ${dmSerifDisplay.variable} ${oswald.variable} ${barlow.variable}`}
     >
       <body>
         <a href="#top" className="skip-link">

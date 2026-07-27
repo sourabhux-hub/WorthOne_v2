@@ -56,6 +56,42 @@ body {
   overflow-x: hidden;
 }
 
+/* ---- Homepage typography scope ----
+   Matches the parent brand convention (worthadvisors.com): Oswald for every
+   heading, Barlow for subheads and body copy. Everything is scoped under
+   `.home` — wrapped around the homepage tree in app/page.tsx — so /privacy,
+   /terms and any future page keep the DM Serif + Inter pairing untouched.
+   Only font-family changes here; sizes, line-heights and colors are inherited
+   from the existing utility classes. */
+.home {
+  font-family: var(--font-barlow), "Barlow", system-ui, sans-serif;
+}
+
+/* Form controls don't inherit font-family by default */
+.home input,
+.home button,
+.home select,
+.home textarea {
+  font-family: inherit;
+}
+
+/* Body-copy utility keeps Barlow explicitly (beats Tailwind's .font-sans) */
+.home .font-sans {
+  font-family: var(--font-barlow), "Barlow", system-ui, sans-serif;
+}
+
+/* Headings + display lines → Oswald. Listed after the Barlow rules so the
+   equal-specificity `.home .font-display` wins over `.home .font-sans`. */
+.home h1,
+.home h2,
+.home h3,
+.home h4,
+.home h5,
+.home h6,
+.home .font-display {
+  font-family: var(--font-oswald), "Oswald", sans-serif;
+}
+
 /* ---- Focus rings — visible, gold, accessible ---- */
 :focus-visible {
   outline: 2px solid rgb(var(--gold));

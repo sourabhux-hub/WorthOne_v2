@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { EarlyAccess } from "./early-access";
 
@@ -57,23 +58,21 @@ export function Hero() {
       id="top"
       className="relative flex min-h-svh flex-col justify-center overflow-hidden px-6 pb-16 pt-32 sm:pb-24 sm:pt-40"
     >
-      {/* Background video */}
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay={!reduce}
-        muted
-        loop
-        playsInline
-        preload="auto"
+      {/* Background image */}
+      <Image
+        src="/hero-bg.png"
+        alt=""
+        fill
+        sizes="100vw"
+        priority
+        className="object-cover"
         aria-hidden="true"
-      >
-        <source src="/hero-bg.mp4" type="video/mp4" />
-      </video>
+      />
 
-      {/* Warm near-black overlay at 94% opacity — video reads as faint texture */}
+      {/* Warm near-black overlay at 55% opacity */}
       <div
         className="absolute inset-0"
-        style={{ backgroundColor: "rgba(18, 16, 14, 0.9)" }}
+        style={{ backgroundColor: "rgba(18, 16, 14, 0.55)" }}
         aria-hidden="true"
       />
 
@@ -84,11 +83,24 @@ export function Hero() {
         variants={container}
         initial="hidden"
         animate="visible"
-        className="relative mx-auto w-full max-w-4xl"
+        className="relative mx-auto flex w-full max-w-4xl flex-col items-center text-center"
       >
+        {/* Brand mark — small, centered, sits above the headline */}
+        <motion.div variants={rise} className="mb-7 sm:mb-9">
+          <Image
+            src="/worth-w.png"
+            alt=""
+            width={180}
+            height={104}
+            sizes="80px"
+            className="h-11 w-auto object-contain sm:h-14"
+            priority
+          />
+        </motion.div>
+
         <motion.h1
           variants={wordContainer}
-          className="font-display text-[clamp(2rem,min(6.4vw,7.6vh),5rem)] font-normal leading-[1.05] text-cream"
+          className="w-full font-display text-[clamp(2rem,min(6.4vw,7.6vh),5rem)] font-semibold leading-[1.05] text-cream"
         >
           {words.map((w, i) => (
             <span
@@ -100,7 +112,7 @@ export function Hero() {
                 className={`inline-block ${
                   BOLD_WORDS.has(w.replace(/[^a-z]/gi, "").toLowerCase())
                     ? "font-bold"
-                    : "font-normal"
+                    : "font-semibold"
                 }`}
               >
                 {w}
@@ -112,14 +124,14 @@ export function Hero() {
 
         <motion.p
           variants={rise}
-          className="mt-5 max-w-2xl font-sans text-base leading-[1.65] text-cream/75 sm:mt-7 sm:text-[1.05rem] sm:leading-[1.7]"
+          className="mt-5 w-full max-w-2xl font-sans text-base leading-[1.65] text-cream/75 sm:mt-7 sm:text-[1.05rem] sm:leading-[1.7]"
         >
           Worth One Plan is redefining how financial advisors create client
           reports. Request Early Access to experience a faster, smarter way to
           deliver polished client documentation before public launch.
         </motion.p>
 
-        <motion.div variants={rise} className="mt-7 sm:mt-9">
+        <motion.div variants={rise} className="mt-7 w-full sm:mt-9">
           <EarlyAccess />
         </motion.div>
       </motion.div>

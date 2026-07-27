@@ -45,7 +45,7 @@ export function Audiences() {
           <p className="text-center font-sans text-[0.8rem] uppercase tracking-eyebrow text-gold">
             Who it&rsquo;s for
           </p>
-          <h2 className="mx-auto mt-5 max-w-3xl text-center font-display text-[clamp(1.9rem,4.5vw,3.25rem)] leading-[1.08] text-cream">
+          <h2 className="mx-auto mt-5 max-w-3xl text-center font-display text-[clamp(1.9rem,4.5vw,3.25rem)] font-semibold leading-[1.08] text-cream">
             Built for every kind of advisory practice.
           </h2>
         </Reveal>

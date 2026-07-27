@@ -7,7 +7,8 @@ import { ComingBanner } from "@/components/coming-banner";
 
 export default function Page() {
   return (
-    <>
+    // `home` scopes the Oswald/Barlow typography to this page only — see globals.css
+    <div className="home">
       <Header />
       <main>
         <Hero />
@@ -16,6 +17,6 @@ export default function Page() {
       </main>
       <ComingBanner />
       <Footer />
-    </>
+    </div>
   );
 }
