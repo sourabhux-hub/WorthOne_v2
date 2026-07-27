@@ -29,10 +29,8 @@ export function Footer() {
             className="h-20 w-auto object-contain opacity-95"
           />
 
-          <p className="mt-6 max-w-2xl font-display text-xl leading-relaxed text-cream/85">
-            Worth One Plan transforms your existing client data into polished,
-            client-ready reports &mdash; so you can spend less time formatting and
-            more time advising.
+          <p className="mt-6 font-display text-2xl leading-tight text-cream/90">
+            Less formatting. More advising.
           </p>
         </div>
 

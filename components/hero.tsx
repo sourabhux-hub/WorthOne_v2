@@ -86,16 +86,9 @@ export function Hero() {
         animate="visible"
         className="relative mx-auto w-full max-w-4xl"
       >
-        <motion.p
-          variants={rise}
-          className="font-sans text-[0.8rem] uppercase tracking-eyebrow text-gold"
-        >
-          Founding Access · By Invitation
-        </motion.p>
-
         <motion.h1
           variants={wordContainer}
-          className="mt-4 font-display text-[clamp(2rem,min(6.4vw,7.6vh),5rem)] font-normal leading-[1.05] text-cream sm:mt-6"
+          className="font-display text-[clamp(2rem,min(6.4vw,7.6vh),5rem)] font-normal leading-[1.05] text-cream"
         >
           {words.map((w, i) => (
             <span

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { InviteCode } from "./invite-code";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,7 +21,7 @@ export function Header() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-7 sm:py-8">
+      <div className="mx-auto flex max-w-6xl items-center px-6 py-7 sm:py-8">
         <a href="#top" className="flex items-center gap-4" aria-label="Worth One Plan — home">
           <Image
             src="/worth-lockup.png"
@@ -36,8 +35,6 @@ export function Header() {
             by Worth Advisors
           </span>
         </a>
-
-        <InviteCode align="right" />
       </div>
     </header>
   );
