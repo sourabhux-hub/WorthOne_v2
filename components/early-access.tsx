@@ -11,6 +11,35 @@ import { earlyAccessSchema, type EarlyAccessInput } from "@/lib/validation";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
+ * Gold seal for the confirmation: the disc scales in, a single ring pulses
+ * outward, and the check draws itself stroke-first.
+ */
+function CheckSeal({ reduce }: { reduce: boolean }) {
+  return (
+    <motion.span
+      initial={{ scale: reduce ? 1 : 0.65, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: reduce ? 0.25 : 0.65, ease: EASE, delay: reduce ? 0 : 0.08 }}
+      className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10"
+    >
+      {!reduce && <span className="confirm-ring" aria-hidden="true" />}
+      <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
+        <motion.path
+          d="M5 12.5 10 17.5 19 7.5"
+          stroke="rgb(var(--gold))"
+          strokeWidth={2.2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: reduce ? 1 : 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: reduce ? 0 : 0.5, ease: EASE, delay: reduce ? 0 : 0.32 }}
+        />
+      </svg>
+    </motion.span>
+  );
+}
+
+/**
  * Hero capture: a Work Email field and the Request Early Access button, shown
  * inline from the start. On success the form is replaced with a confirmation.
  */
@@ -51,20 +80,41 @@ export function EarlyAccess() {
 
   const transition = { duration: reduce ? 0.25 : 0.6, ease: EASE };
 
+  // Lead with the first sentence, drop the remainder to a quieter second line.
+  // Falls back to the whole string if the server ever sends a single sentence.
+  const split = doneMessage.indexOf(". ");
+  const headline = split > -1 ? doneMessage.slice(0, split + 1) : doneMessage;
+  const tail = split > -1 ? doneMessage.slice(split + 2) : "";
+
   return (
     <div className="min-h-[76px]">
       <AnimatePresence mode="wait" initial={false}>
         {done ? (
-          <motion.p
+          <motion.div
             key="done"
-            initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+            initial={{ opacity: 0, y: reduce ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={transition}
-            className="font-display text-2xl text-cream"
+            className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-[10px] border border-gold/30 bg-black-2/70 px-6 py-7 text-center shadow-[0_0_60px_-18px_rgba(198,161,91,0.45)]"
             aria-live="polite"
           >
-            {doneMessage}
-          </motion.p>
+            <CheckSeal reduce={!!reduce} />
+            <div>
+              <p className="font-display text-[1.55rem] font-semibold leading-tight text-cream sm:text-[1.8rem]">
+                {headline}
+              </p>
+              {tail && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: reduce ? 0.2 : 0.7, ease: EASE, delay: reduce ? 0 : 0.5 }}
+                  className="mt-2 font-sans text-[0.95rem] leading-relaxed text-grey"
+                >
+                  {tail}
+                </motion.p>
+              )}
+            </div>
+          </motion.div>
         ) : (
           <motion.form
             key="form"
