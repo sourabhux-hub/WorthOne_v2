@@ -20,10 +20,10 @@ function CheckSeal({ reduce }: { reduce: boolean }) {
       initial={{ scale: reduce ? 1 : 0.65, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: reduce ? 0.25 : 0.65, ease: EASE, delay: reduce ? 0 : 0.08 }}
-      className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10"
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10"
     >
       {!reduce && <span className="confirm-ring" aria-hidden="true" />}
-      <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
         <motion.path
           d="M5 12.5 10 17.5 19 7.5"
           stroke="rgb(var(--gold))"
@@ -95,12 +95,12 @@ export function EarlyAccess() {
             initial={{ opacity: 0, y: reduce ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={transition}
-            className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-[10px] border border-gold/30 bg-black-2/70 px-6 py-7 text-center shadow-[0_0_60px_-18px_rgba(198,161,91,0.45)]"
+            className="mx-auto flex w-full max-w-xl items-center gap-4 rounded-[8px] border border-gold/30 bg-black-2/70 px-5 py-4 text-left shadow-[0_0_50px_-20px_rgba(198,161,91,0.45)]"
             aria-live="polite"
           >
             <CheckSeal reduce={!!reduce} />
-            <div>
-              <p className="font-display text-[1.55rem] font-semibold leading-tight text-cream sm:text-[1.8rem]">
+            <div className="min-w-0">
+              <p className="font-display text-[1.15rem] font-semibold leading-tight text-cream sm:text-[1.3rem]">
                 {headline}
               </p>
               {tail && (
@@ -108,7 +108,7 @@ export function EarlyAccess() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: reduce ? 0.2 : 0.7, ease: EASE, delay: reduce ? 0 : 0.5 }}
-                  className="mt-2 font-sans text-[0.95rem] leading-relaxed text-grey"
+                  className="mt-0.5 font-sans text-[0.875rem] leading-snug text-grey"
                 >
                   {tail}
                 </motion.p>
