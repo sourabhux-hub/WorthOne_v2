@@ -56,23 +56,26 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col justify-center overflow-hidden px-6 pb-16 pt-32 sm:pb-24 sm:pt-40"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden px-6 py-16 sm:py-24"
     >
-      {/* Background image */}
-      <Image
-        src="/hero-bg.png"
-        alt=""
-        fill
-        sizes="100vw"
-        priority
-        className="object-cover"
+      {/* Background video */}
+      <video
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay={!reduce}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/hero-bg.png"
         aria-hidden="true"
-      />
+      >
+        <source src="/hero-bg.mp4" type="video/mp4" />
+      </video>
 
-      {/* Warm near-black overlay at 55% opacity */}
+      {/* Warm near-black overlay at 90% opacity */}
       <div
         className="absolute inset-0"
-        style={{ backgroundColor: "rgba(18, 16, 14, 0.55)" }}
+        style={{ backgroundColor: "rgba(18, 16, 14, 0.9)" }}
         aria-hidden="true"
       />
 
@@ -85,15 +88,16 @@ export function Hero() {
         animate="visible"
         className="relative mx-auto flex w-full max-w-4xl flex-col items-center text-center"
       >
-        {/* Brand mark — small, centered, sits above the headline */}
-        <motion.div variants={rise} className="mb-7 sm:mb-9">
+        {/* Brand lockup — centered above the headline. Carries the wordmark now
+            that the fixed header has been removed, so it runs larger. */}
+        <motion.div variants={rise} className="mb-8 sm:mb-10">
           <Image
-            src="/worth-w.png"
-            alt=""
-            width={180}
-            height={104}
-            sizes="80px"
-            className="h-11 w-auto object-contain sm:h-14"
+            src="/worth-lockup.png"
+            alt="Worth One Plan"
+            width={340}
+            height={308}
+            sizes="200px"
+            className="h-24 w-auto object-contain sm:h-32"
             priority
           />
         </motion.div>
