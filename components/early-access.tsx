@@ -99,21 +99,20 @@ export function EarlyAccess() {
             aria-live="polite"
           >
             <CheckSeal reduce={!!reduce} />
-            <div className="min-w-0">
-              <p className="font-display text-[1.15rem] font-semibold leading-tight text-cream sm:text-[1.3rem]">
-                {headline}
-              </p>
+            <p className="min-w-0 font-display text-[1.05rem] font-semibold leading-snug text-cream sm:text-[1.2rem]">
+              {headline}
               {tail && (
-                <motion.p
+                <motion.span
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: reduce ? 0.2 : 0.7, ease: EASE, delay: reduce ? 0 : 0.5 }}
-                  className="mt-0.5 font-sans text-[0.875rem] leading-snug text-grey"
+                  className="font-sans text-[0.9rem] font-normal text-grey"
                 >
+                  {" "}
                   {tail}
-                </motion.p>
+                </motion.span>
               )}
-            </div>
+            </p>
           </motion.div>
         ) : (
           <motion.form
