@@ -80,12 +80,6 @@ export function EarlyAccess() {
 
   const transition = { duration: reduce ? 0.25 : 0.6, ease: EASE };
 
-  // Lead with the first sentence, drop the remainder to a quieter second line.
-  // Falls back to the whole string if the server ever sends a single sentence.
-  const split = doneMessage.indexOf(". ");
-  const headline = split > -1 ? doneMessage.slice(0, split + 1) : doneMessage;
-  const tail = split > -1 ? doneMessage.slice(split + 2) : "";
-
   return (
     <div className="min-h-[76px]">
       <AnimatePresence mode="wait" initial={false}>
@@ -100,18 +94,7 @@ export function EarlyAccess() {
           >
             <CheckSeal reduce={!!reduce} />
             <p className="min-w-0 font-display text-[1.05rem] font-semibold leading-snug text-cream sm:text-[1.2rem]">
-              {headline}
-              {tail && (
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: reduce ? 0.2 : 0.7, ease: EASE, delay: reduce ? 0 : 0.5 }}
-                  className="font-sans text-[0.9rem] font-normal text-grey"
-                >
-                  {" "}
-                  {tail}
-                </motion.span>
-              )}
+              {doneMessage}
             </p>
           </motion.div>
         ) : (
