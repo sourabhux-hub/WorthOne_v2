@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { EarlyAccess } from "./early-access";
 
@@ -12,6 +13,15 @@ const BOLD_WORDS = new Set(["took", "minutes", "evenings"]);
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Hold the poster frame when the visitor prefers reduced motion.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduce) video.pause();
+    else void video.play().catch(() => {});
+  }, [reduce]);
 
   // Parent orchestrates the unhurried load sequence.
   const container: Variants = {
@@ -58,10 +68,13 @@ export function Hero() {
       id="top"
       className="relative flex min-h-svh flex-col justify-center overflow-hidden px-6 py-16 sm:py-24"
     >
-      {/* Background video */}
+      {/* Background video. Playback is started in an effect rather than via the
+          autoPlay attribute — useReducedMotion() is false during SSR, so
+          autoPlay={!reduce} rendered a different attribute on the server than on
+          a reduced-motion client and broke hydration for the whole root. */}
       <video
+        ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
-        autoPlay={!reduce}
         muted
         loop
         playsInline
